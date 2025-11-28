@@ -1,0 +1,259 @@
+/* Variables para la paleta de colores - ¡Más Limpios y Vívidos! */
+:root {
+    --bg-color: #030a10; /* Fondo muy oscuro, casi negro absoluto */
+    --primary-color: #00eaff; /* Azul cian muy brillante (Neón principal) */
+    --secondary-color: #ffde00; /* Amarillo dorado muy brillante (Neón acento) */
+    --accent-color: #ff00ea; /* Magenta para toques de contraste */
+    --text-color: #d0e7f7; /* Blanco azulado CLARO, pero reducido */
+    --error-color: #ff5733; /* Rojo vibrante */
+    --success-color: #00ff80; /* Verde neón */
+    --border-radius: 10px;
+    --neon-glow-primary: 0 0 12px var(--primary-color), 0 0 25px rgba(0, 234, 255, 0.4);
+    --neon-glow-secondary: 0 0 12px var(--secondary-color), 0 0 25px rgba(255, 222, 0, 0.4);
+}
+
+/* Estilos Globales Esenciales para la Usabilidad */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: 'Consolas', monospace;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color); /* Color de texto base, usado solo para párrafos y texto general */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+/* --- ESTILOS DE PANTALLAS Y CONTENEDORES --- */
+
+.screen {
+    background-color: rgba(10, 20, 30, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--neon-glow-primary);
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    border: 3px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- TITULARES --- */
+/* NOTA: Estos usan colores neón (secundario/primario) para evitar el blanco excesivo */
+.screen h1 {
+    color: var(--secondary-color);
+    text-shadow: var(--neon-glow-secondary);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+.question-card h2 {
+    color: var(--primary-color); /* Color cian para el texto de la pregunta */
+    text-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
+    margin-bottom: 30px;
+    margin-top: 0;
+    font-size: 1.6em;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+/* --- CABECERA DEL JUEGO --- */
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+#score, #question-count {
+    color: var(--secondary-color);
+    text-shadow: 0 0 8px var(--secondary-color);
+}
+
+/* --- RECUAUDRO DE PREGUNTA PROFESIONAL --- */
+
+.question-card {
+    width: 100%;
+    padding: 30px 20px;
+    margin-top: 10px;
+    background-color: rgba(10, 20, 30, 0.7);
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 10px rgba(0, 234, 255, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- BOTONES DE OPCIÓN (Interactividad) --- */
+
+.options {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.option-btn {
+    background-color: #1a2a3a;
+    color: var(--text-color); /* Mantenemos este texto blanco/claro para la legibilidad de las opciones */
+    border: 2px solid var(--primary-color);
+    padding: 18px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease-in-out;
+    font-size: 1.05em;
+    box-shadow: 0 0 5px rgba(0, 234, 255, 0.2);
+}
+
+.option-btn:hover:not(.disabled) {
+    background-color: #2a3d4a;
+    border-color: var(--secondary-color);
+    box-shadow: var(--neon-glow-primary);
+    transform: translateY(-3px);
+}
+
+/* --- ESTADOS DE RESPUESTA --- */
+
+.option-btn.selected {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.option-btn.correct {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    box-shadow: 0 0 15px var(--success-color);
+    color: var(--bg-color); /* Texto oscuro sobre el fondo de color para contraste */
+}
+
+.option-btn.incorrect {
+    background-color: var(--error-color);
+    border-color: var(--error-color);
+    box-shadow: 0 0 15px var(--error-color);
+    color: var(--bg-color); /* Texto oscuro sobre el fondo de color para contraste */
+}
+
+.option-btn.disabled {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* --- BOTÓN GENERAL (INICIAR/SIGUIENTE/REINICIAR) --- */
+
+.btn {
+    /* El gradiente de los botones usa los colores primarios para evitar el blanco */
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    color: var(--bg-color);
+    border: none;
+    padding: 15px 35px;
+    margin: 20px 0 10px 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: var(--neon-glow-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    box-shadow: var(--neon-glow-secondary);
+    transform: scale(1.02);
+}
+
+/* --- VENTANA MODAL --- */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: rgba(10, 20, 30, 0.98);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+    border: 3px solid var(--secondary-color);
+    box-shadow: var(--neon-glow-secondary);
+    transform: translateY(-50px);
+    transition: transform 0.4s ease-out;
+}
+
+.modal:not(.hidden) .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2 {
+    color: var(--secondary-color);
+    text-shadow: var(--neon-glow-secondary);
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+.final-score {
+    color: var(--primary-color); /* Color cian */
+    text-shadow: 0 0 10px var(--primary-color);
+    /* ... (otros estilos) ... */
+}
+
+h3 {
+    color: var(--accent-color);
+    /* ... (otros estilos) ... */
+}
+
+#incorrect-questions {
+    /* ... (otros estilos) ... */
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Scrollbar Limpio y Neón */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    /* ... (otros estilos) ... */
+}
